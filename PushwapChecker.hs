@@ -11,8 +11,8 @@ import System.Environment
 import System.Exit
 import Data.List (sort)
 
-isSorted :: [Int] -> Bool
-isSorted xs = xs == sort xs
+isSorted :: ([Int], [Int]) -> Bool
+isSorted (l_a, l_b) = if l_a == sort l_a && l_b == [] then True else False
 
 myAppend :: [ a ] -> [ a ] -> [ a ]
 myAppend [] a = a
@@ -57,57 +57,57 @@ sa (x:xs) a b e1 e2 = [x] ++ (sa xs (a-1) (b-1) e1 e2)
 addToList :: [Int] -> Int -> [Int]
 addToList xs nb = [nb] ++ xs
 
-findOperator5 :: [String] -> [Int] -> [Int]-> Maybe [Int]
-findOperator5 [] l_a _ = Just l_a
-findOperator5 (x:xs) l_a l_b = case x of
+findOperator5 :: [String] -> ([Int], [Int]) -> Maybe ([Int], [Int])
+findOperator5 [] (l_a, l_b) = Just (l_a, l_b)
+findOperator5 (x:xs) (l_a, l_b) = case x of
     "rrb" -> if length l_a < 2
-        then findOperator xs l_a l_b
-        else findOperator xs l_a (reverseRotate l_b)
+        then findOperator xs (l_a, l_b)
+        else findOperator xs (l_a, (reverseRotate l_b))
     "rrr" -> if length l_a < 2
-        then findOperator xs l_a l_b
-        else findOperator xs (reverseRotate l_a) (reverseRotate l_b)
+        then findOperator xs (l_a, l_b)
+        else findOperator xs (reverseRotate l_a, reverseRotate l_b)
     _ -> Nothing
 
-findOperator4 :: [String] -> [Int] -> [Int]-> Maybe [Int]
-findOperator4 [] l_a _ = Just l_a
-findOperator4 (x:xs) l_a l_b = case x of
-    "sb" -> findOperator xs l_a (swapHelper l_b 0 1)
-    "sc" -> findOperator xs (swapHelper l_a 0 1) (swapHelper l_b 0 1)
+findOperator4 :: [String] -> ([Int], [Int]) -> Maybe ([Int], [Int])
+findOperator4 [] (l_a, l_b) = Just (l_a, l_b)
+findOperator4 (x:xs) (l_a, l_b) = case x of
+    "sb" -> findOperator xs (l_a, (swapHelper l_b 0 1))
+    "sc" -> findOperator xs ((swapHelper l_a 0 1), (swapHelper l_b 0 1))
     "rra" -> if length l_a < 2
-        then findOperator xs l_a l_b
-        else findOperator xs (reverseRotate l_a) l_b
-    _ -> findOperator5 ([x] ++ xs) l_a l_b
+        then findOperator xs (l_a, l_b)
+        else findOperator xs ((reverseRotate l_a), l_b)
+    _ -> findOperator5 ([x] ++ xs) (l_a, l_b)
 
-findOperator3 :: [String] -> [Int] -> [Int]-> Maybe [Int]
-findOperator3 [] l_a _ = Just l_a
-findOperator3 (x:xs) l_a l_b = case x of
+findOperator3 :: [String] -> ([Int], [Int]) ->  Maybe ([Int], [Int])
+findOperator3 [] (l_a, l_b) = Just (l_a, l_b)
+findOperator3 (x:xs) (l_a, l_b) = case x of
     "rb" -> if length l_a < 2
-        then findOperator xs l_a l_b
-        else findOperator xs l_a (rotate l_b)
+        then findOperator xs (l_a, l_b)
+        else findOperator xs (l_a, (rotate l_b))
     "rr" -> if length l_a < 2
-        then findOperator xs l_a l_b
-        else findOperator xs (rotate l_a) (rotate l_b)
-    _ -> findOperator4 ([x] ++ xs) l_a l_b
+        then findOperator xs (l_a, l_b)
+        else findOperator xs ((rotate l_a), (rotate l_b))
+    _ -> findOperator4 ([x] ++ xs) (l_a, l_b)
 
-findOperator2 :: [String] -> [Int] -> [Int]-> Maybe [Int]
-findOperator2 [] l_a _ = Just l_a
-findOperator2 (x:xs) l_a l_b = case x of
+findOperator2 :: [String] -> ([Int], [Int]) ->  Maybe ([Int], [Int])
+findOperator2 [] (l_a, l_b) = Just (l_a, l_b)
+findOperator2 (x:xs) (l_a, l_b) = case x of
     "pa" -> if length l_b <= 0
-        then findOperator xs l_a l_b
-        else findOperator xs (addToList l_a (head l_b)) (tail l_b)
+        then findOperator xs (l_a, l_b)
+        else findOperator xs ((addToList l_a (head l_b)), (tail l_b))
     "ra" -> if length l_a < 2
-        then findOperator xs l_a l_b
-        else findOperator xs (rotate l_a) l_b
-    _ -> findOperator3 ([x] ++ xs) l_a l_b
+        then findOperator xs (l_a, l_b)
+        else findOperator xs ((rotate l_a), l_b)
+    _ -> findOperator3 ([x] ++ xs) (l_a, l_b)
 
-findOperator :: [String] -> [Int] -> [Int]-> Maybe [Int]
-findOperator [] l_a _ = Just l_a
-findOperator (x:xs) l_a l_b = case x of
-    "sa" -> findOperator xs (swapHelper l_a 0 1) l_b
+findOperator :: [String] -> ([Int], [Int]) ->  Maybe ([Int], [Int])
+findOperator [] (l_a, l_b) = Just (l_a, l_b)
+findOperator (x:xs) (l_a, l_b) = case x of
+    "sa" -> findOperator xs ((swapHelper l_a 0 1), l_b)
     "pb" -> if length l_a <= 0
-        then findOperator xs l_a l_b
-        else findOperator xs (tail l_a) (addToList l_b (head l_a))
-    _ -> findOperator2 ([x] ++ xs) l_a l_b --A remplacer par Nothing
+        then findOperator xs (l_a, l_b)
+        else findOperator xs ((tail l_a), (addToList l_b (head l_a)))
+    _ -> findOperator2 ([x] ++ xs) (l_a, l_b) --A remplacer par Nothing
 
 --Faire une condition pour dire que si la liste 'contents' est inférieur ou égal a 0, alors on exit 84
 main :: IO ()
@@ -118,6 +118,6 @@ main = do
     let op = words contents
     if all readInt args then return ()
         else exitWith (ExitFailure 84)
-    case findOperator op l_a [] of
-        Just result -> if isSorted result then putStrLn "OK" else putStrLn "KO"
+    case findOperator op (l_a, []) of
+        Just result -> if isSorted result then putStrLn "OK" else putStr "KO: "
         Nothing -> exitWith (ExitFailure 84)
