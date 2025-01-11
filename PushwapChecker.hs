@@ -109,7 +109,6 @@ findOperator (x:xs) (l_a, l_b) = case x of
 
 display_ko :: ([Int], [Int]) -> IO ()
 display_ko result = putStrLn ("KO: " ++ show result)
-    >> exitWith (ExitFailure 84)
 
 
 main :: IO ()
