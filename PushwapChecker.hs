@@ -10,6 +10,17 @@ import Control.Monad.State
 import System.Environment
 import System.Exit
 
+myAppend :: [ a ] -> [ a ] -> [ a ]
+myAppend [] a = a
+myAppend (a:as) y = a : myAppend as y
+
+myReverse :: [a] -> [a]
+myReverse [] = []
+myReverse (a : as) = myAppend (myReverse as) [a]
+
+reverseRotate :: [Int] -> [Int]
+reverseRotate l = myReverse (rotate (myReverse l))
+
 rotate :: [Int] -> [Int]
 rotate (x:xs) = xs ++ [x]
 rotate [] = []
@@ -42,12 +53,26 @@ sa (x:xs) a b e1 e2 = [x] ++ (sa xs (a-1) (b-1) e1 e2)
 addToList :: [Int] -> Int -> [Int]
 addToList xs nb = [nb] ++ xs
 
+findOperator5 :: [String] -> [Int] -> [Int]-> Maybe [Int]
+findOperator5 [] l_a _ = Just l_a
+findOperator5 (x:xs) l_a l_b = case x of
+    "rrb" -> if length l_a < 2
+        then findOperator xs l_a l_b
+        else findOperator xs l_a (reverseRotate l_b)
+    "rrr" -> if length l_a < 2
+        then findOperator xs l_a l_b
+        else findOperator xs (reverseRotate l_a) (reverseRotate l_b)
+    _ -> Nothing
+
 findOperator4 :: [String] -> [Int] -> [Int]-> Maybe [Int]
 findOperator4 [] l_a _ = Just l_a
 findOperator4 (x:xs) l_a l_b = case x of
     "sb" -> findOperator xs l_a (swapHelper l_b 0 1)
     "sc" -> findOperator xs (swapHelper l_a 0 1) (swapHelper l_b 0 1)
-    _ -> Nothing
+    "rra" -> if length l_a < 2
+        then findOperator xs l_a l_b
+        else findOperator xs (reverseRotate l_a) l_b
+    _ -> findOperator5 ([x] ++ xs) l_a l_b
 
 findOperator3 :: [String] -> [Int] -> [Int]-> Maybe [Int]
 findOperator3 [] l_a _ = Just l_a
