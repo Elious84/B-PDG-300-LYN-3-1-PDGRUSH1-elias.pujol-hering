@@ -107,6 +107,11 @@ findOperator (x:xs) (l_a, l_b) = case x of
         else findOperator xs ((tail l_a), (addToList l_b (head l_a)))
     _ -> findOperator2 ([x] ++ xs) (l_a, l_b)
 
+display_ko :: ([Int], [Int]) -> IO ()
+display_ko result = putStrLn ("KO: " ++ show result)
+    >> exitWith (ExitFailure 84)
+
+
 main :: IO ()
 main = do
     args <- getArgs
@@ -116,7 +121,5 @@ main = do
     if all readInt args then return ()
         else exitWith (ExitFailure 84)
     case findOperator op (l_a, []) of
-        Just result -> if isSorted result
-                       then putStrLn "OK"
-                       else putStrLn $ "KO: " ++ show result
+        Just r -> if isSorted r then putStrLn "OK" else display_ko r
         Nothing -> exitWith (ExitFailure 84)
