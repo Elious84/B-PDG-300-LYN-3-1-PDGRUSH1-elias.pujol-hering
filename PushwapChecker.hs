@@ -6,7 +6,6 @@
 -}
 
 import Data.Char
-import Control.Monad.State
 import System.Environment
 import System.Exit
 import Data.List (sort)
@@ -45,8 +44,7 @@ myNth (x:xs) y = if y == 0 then x else myNth xs (y - 1)
 swapHelper :: [Int] -> Int -> Int -> [Int]
 swapHelper xs a b = if length xs < 2
     then xs
-    else sa xs a b (myNth xs a) (myNth xs b)
---swapHelper xs a b = sa xs a b (myNth xs a) (myNth xs b) Remarque : on peut aussi utiliser (xs !! a) et (xs !! b)
+    else sa xs a b (myNth xs a) (myNth xs b) --Remarque : on peut aussi utiliser (xs !! a) et (xs !! b)
 
 sa :: [Int] -> Int -> Int -> Int -> Int -> [Int]
 sa [] _ _ _ _ = []
@@ -107,9 +105,8 @@ findOperator (x:xs) (l_a, l_b) = case x of
     "pb" -> if length l_a <= 0
         then findOperator xs (l_a, l_b)
         else findOperator xs ((tail l_a), (addToList l_b (head l_a)))
-    _ -> findOperator2 ([x] ++ xs) (l_a, l_b) --A remplacer par Nothing
+    _ -> findOperator2 ([x] ++ xs) (l_a, l_b)
 
---Faire une condition pour dire que si la liste 'contents' est inférieur ou égal a 0, alors on exit 84
 main :: IO ()
 main = do
     args <- getArgs
