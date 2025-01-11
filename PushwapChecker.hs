@@ -32,15 +32,15 @@ sa (x:xs) 0 b e1 e2 = [e2] ++ (sa xs (0-1) (b-1) e1 e2)
 sa (x:xs) a 0 e1 e2 = [e1] ++ (sa xs (a-1) (0-1) e1 e2)
 sa (x:xs) a b e1 e2 = [x] ++ (sa xs (a-1) (b-1) e1 e2)
 
-pb :: [Int] -> Int -> [Int]
-pb xs nb = [nb] ++ xs
+addToList :: [Int] -> Int -> [Int]
+addToList xs nb = [nb] ++ xs
 
 findOperator2 :: [String] -> [Int] -> [Int]-> Maybe [Int]
 findOperator2 [] l_a _ = Just l_a
 findOperator2 (x:xs) l_a l_b = case x of
     "pa" -> if length l_b <= 0
         then findOperator xs l_a l_b
-        else findOperator xs (pb l_a (head l_b)) (tail l_b)
+        else findOperator xs (addToList l_a (head l_b)) (tail l_b)
     _ -> findOperator xs l_a l_b
 
 findOperator :: [String] -> [Int] -> [Int]-> Maybe [Int]
@@ -51,7 +51,7 @@ findOperator (x:xs) l_a l_b = case x of
         else findOperator xs (swapHelper l_a 0 1) l_b
     "pb" -> if length l_a <= 0
         then findOperator xs l_a l_b
-        else findOperator xs (tail l_a) (pb l_b (head l_a))
+        else findOperator xs (tail l_a) (addToList l_b (head l_a))
     _ -> findOperator2 ([x] ++ xs) l_a l_b --A remplacer par Nothing
 
 --Faire une condition pour dire que si la liste 'contents' est inférieur ou égal a 0, alors on exit 84
