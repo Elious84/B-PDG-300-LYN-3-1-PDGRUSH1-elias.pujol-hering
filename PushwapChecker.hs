@@ -32,14 +32,16 @@ sa (x:xs) 0 b e1 e2 = [e2] ++ (sa xs (0-1) (b-1) e1 e2)
 sa (x:xs) a 0 e1 e2 = [e1] ++ (sa xs (a-1) (0-1) e1 e2)
 sa (x:xs) a b e1 e2 = [x] ++ (sa xs (a-1) (b-1) e1 e2)
 
-findOperator :: [String] -> [Int] -> Maybe [Int]
-findOperator [] l = Just l
-findOperator (x:xs) l = case x of
-    "sa" -> if length l < 2
-        then Nothing
-        else findOperator xs (swapHelper l 0 1)
-    _ -> findOperator xs l --A remplacer par Nothing
+findOperator :: [String] -> [Int] -> [Int]-> Maybe [Int]
+findOperator [] l_a _ = Just l_a
+findOperator (x:xs) l_a l_b = case x of
+    "sa" -> if length l_a < 2
+        then findOperator xs l_a l_b
+        else findOperator xs (swapHelper l_a 0 1) l_b
+    "pb" -> findOperator xs l_a l_b
+    _ -> findOperator xs l_a l_b --A remplacer par Nothing
 
+--Faire une condition pour dire que si la liste 'contents' est inférieur ou égal a 0, alors on exit 84
 main :: IO ()
 main = do
     args <- getArgs
@@ -48,6 +50,6 @@ main = do
     let op = words contents
     if all readInt args then print "True"
         else exitWith (ExitFailure 84)
-    case findOperator op l_a of
-        Just result -> print result
+    case findOperator op l_a [] of
+        Just result -> print result --Faire la condition pour vérifier si la liste est trié ou non
         Nothing -> exitWith (ExitFailure 84)
