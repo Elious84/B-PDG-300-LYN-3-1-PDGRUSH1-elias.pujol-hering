@@ -10,6 +10,10 @@ import Control.Monad.State
 import System.Environment
 import System.Exit
 
+rotate :: [Int] -> [Int]
+rotate (x:xs) = xs ++ [x]
+rotate [] = []
+
 myReadInt :: [Char] -> Bool
 myReadInt [] = True
 myReadInt (c:cs) = if isDigit c == True then myReadInt cs else False
@@ -35,13 +39,27 @@ sa (x:xs) a b e1 e2 = [x] ++ (sa xs (a-1) (b-1) e1 e2)
 addToList :: [Int] -> Int -> [Int]
 addToList xs nb = [nb] ++ xs
 
+findOperator3 :: [String] -> [Int] -> [Int]-> Maybe [Int]
+findOperator3 [] l_a _ = Just l_a
+findOperator3 (x:xs) l_a l_b = case x of
+    "rb" -> if length l_a < 2
+        then findOperator xs l_a l_b
+        else findOperator xs l_a (rotate l_b)
+    "rr" -> if length l_a < 2
+        then findOperator xs l_a l_b
+        else findOperator xs (rotate l_a) (rotate l_b)
+    _ -> findOperator ([x] ++ xs) l_a l_b
+
 findOperator2 :: [String] -> [Int] -> [Int]-> Maybe [Int]
 findOperator2 [] l_a _ = Just l_a
 findOperator2 (x:xs) l_a l_b = case x of
     "pa" -> if length l_b <= 0
         then findOperator xs l_a l_b
         else findOperator xs (addToList l_a (head l_b)) (tail l_b)
-    _ -> findOperator xs l_a l_b
+    "ra" -> if length l_a < 2
+        then findOperator xs l_a l_b
+        else findOperator xs (rotate l_a) l_b
+    _ -> findOperator3 ([x] ++ xs) l_a l_b
 
 findOperator :: [String] -> [Int] -> [Int]-> Maybe [Int]
 findOperator [] l_a _ = Just l_a
