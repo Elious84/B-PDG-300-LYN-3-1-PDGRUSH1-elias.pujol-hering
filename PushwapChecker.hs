@@ -9,6 +9,10 @@ import Data.Char
 import Control.Monad.State
 import System.Environment
 import System.Exit
+import Data.List (sort)
+
+isSorted :: [Int] -> Bool
+isSorted xs = xs == sort xs
 
 myAppend :: [ a ] -> [ a ] -> [ a ]
 myAppend [] a = a
@@ -112,8 +116,8 @@ main = do
     contents <- getContents
     let l_a = map read args
     let op = words contents
-    if all readInt args then print "True"
+    if all readInt args then return ()
         else exitWith (ExitFailure 84)
     case findOperator op l_a [] of
-        Just result -> print result --Faire la condition pour vérifier si la liste est trié ou non
+        Just result -> if isSorted result then putStrLn "OK" else putStrLn "KO"
         Nothing -> exitWith (ExitFailure 84)
