@@ -116,5 +116,7 @@ main = do
     if all readInt args then return ()
         else exitWith (ExitFailure 84)
     case findOperator op (l_a, []) of
-        Just result -> if isSorted result then putStrLn "OK" else putStrLn "KO"
+        Just result -> if isSorted result
+                       then putStrLn "OK"
+                       else putStrLn $ "KO: " ++ show result
         Nothing -> exitWith (ExitFailure 84)
