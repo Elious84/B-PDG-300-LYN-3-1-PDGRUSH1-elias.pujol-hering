@@ -29,8 +29,13 @@ rotate (x:xs) = xs ++ [x]
 rotate [] = []
 
 myReadInt :: [Char] -> Bool
-myReadInt [] = True
-myReadInt (c:cs) = if isDigit c == True then myReadInt cs else False
+myReadInt (c:cs) =
+    if c == '-' || isDigit c
+    then all isDigit cs
+    else False
+myReadInt [] = False
+
+
 
 readInt :: [Char] -> Bool
 readInt [] = True
