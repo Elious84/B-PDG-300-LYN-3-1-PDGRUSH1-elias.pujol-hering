@@ -1,0 +1,26 @@
+name:                pushswap
+version:             0.1.0.0
+author:              "Ton Nom"
+maintainer:          "ton.email@example.com"
+license:             BSD-3-Clause
+
+extra-source-files:
+- README.md
+
+dependencies:
+- base >= 4.7 && < 5
+- hspec               # Pour les tests unitaires
+- QuickCheck          # Optionnel, pour les tests aléatoires
+
+library:
+  source-dirs: src
+  exposed-modules:
+  - PushwapChecker
+
+tests:
+  pushswap-test:
+    main:                Spec.hs
+    source-dirs:         tests
+    dependencies:
+    - pushswap
+    - hspec

@@ -5,19 +5,24 @@
 ## Makefile
 ##
 
-HFILES = PushwapChecker.hs
+HFILES = app/Main.hs
 NAME = pushswap_checker
 
 $(NAME):
-	ghc -o $(NAME) $(HFILES) -g3
+	ghc -isrc -o $(NAME) $(HFILES) -g3
 
 all: $(NAME)
 
 clean:
-	rm -rf $(wildcard *.o) $(wildcard *.hi)
+	rm -rf app/*.o app/*.hi src/*.o src/*.hi
 
 fclean:
-	rm -rf $(wildcard *.o) $(wildcard *.hi) rm -f $(NAME)
+	rm -rf app/*.o app/*.hi src/*.o src/*.hi
+	rm -f $(NAME)
+
+test_run:
+	cd test/pushswap && stack test --coverage && \
+    stack hpc report --all --destdir ../coverage
 
 re: fclean $(NAME) clean
 
